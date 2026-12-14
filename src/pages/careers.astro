@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import SpaceDecor from '../components/SpaceDecor.astro';
+import careers from '../../content/careers.json';
+import { SITE } from '../lib/site';
+
+interface Opening { title: string; type?: string; location?: string; description: string }
+const openings = careers.openings as Opening[];
+const apply = (title: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(`Application: ${title}`)}`;
+---
+<Base path="/careers" title="Careers" description="Job openings at Astro Rock Games." noindex={!careers.showPage}>
+  <section class="page-head">
+    <SpaceDecor />
+    <div class="wrap">
+      <h1>Careers</h1>
+      <p class="lead">Join the crew.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      {openings.length === 0 ? (
+        <div class="panel center">
+          <h2>No open roles right now</h2>
+          <p>We are not hiring at the moment. Please check back later.</p>
+        </div>
+      ) : (
+        <ul class="openings">
+          {openings.map((job) => (
+            <li class="panel">
+              <h2>{job.title}</h2>
+              <ul class="chips">
+                {job.type && <li class="chip">{job.type}</li>}
+                {job.location && <li class="chip">{job.location}</li>}
+              </ul>
+              <p>{job.description}</p>
+              <a class="button" href={apply(job.title)}>Apply by email</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .openings { display: grid; gap: var(--gap); list-style: none; margin: 0; padding: 0; }
+</style>

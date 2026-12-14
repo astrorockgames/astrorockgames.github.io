@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SpaceDecor from '../components/SpaceDecor.astro';
+import Values from '../components/Values.astro';
+import logo from '../assets/logo-mark.png';
+import { SITE } from '../lib/site';
+
+const platforms = [
+  { title: 'Mobile', text: 'Games for Android, iOS and Amazon devices.', color: 'var(--pink-soft)' },
+  { title: 'Virtual Reality', text: 'Step inside the game with a VR headset.', color: 'var(--blue-soft)' },
+  { title: 'Mixed Reality', text: 'Play that blends with the room around you.', color: 'var(--green-soft)' },
+  { title: 'PC', text: 'Games for your desktop or laptop.', color: 'var(--orange-soft)' },
+];
+---
+<Base path="/about" title="About Us" description="Meet Astro Rock Games, an independent studio from India making games for mobile, VR, mixed reality and PC.">
+  <section class="page-head">
+    <SpaceDecor />
+    <div class="wrap">
+      <h1>About Us</h1>
+      <p class="lead">An independent game studio from {SITE.location}.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap intro">
+      <Image src={logo} alt="Astro Rock Games logo" widths={[280, 480]} sizes="320px" />
+      <div>
+        <h2>Who are we?</h2>
+        <p>We are <strong>{SITE.name}</strong>: a team of space explorers, artists and coders.</p>
+        <p>We build games that are safe and totally awesome. Our games are made for children and families, and for anyone who likes to play.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-yellow">
+    <div class="wrap center">
+      <h2>What we make</h2>
+      <ul class="platforms">
+        {platforms.map(({ title, text, color }) => (
+          <li class="reveal" style={`background:${color}`}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap center">
+      <h2>How we approach games</h2>
+      <Values />
+      <p class="after"><a class="button" href="/games/">Explore Our Games</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { display: grid; gap: var(--gap); align-items: center; justify-items: center; text-align: center; }
+  .intro :global(img) { width: min(100%, 320px); }
+  @media (min-width: 760px) { .intro { grid-template-columns: 320px 1fr; text-align: left; } }
+  .platforms { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); list-style: none; margin: 2rem 0 0; padding: 0; }
+  .platforms li { border-radius: var(--radius); padding: 1.5rem 1.25rem; }
+  .platforms p { margin: 0; }
+  .after { margin-top: 2.5rem; }
+</style>

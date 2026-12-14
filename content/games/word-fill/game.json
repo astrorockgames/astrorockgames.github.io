@@ -1,0 +1,28 @@
+{
+  "name": "Word Fill",
+  "storeName": "Word Fill: Fun Puzzle Game",
+  "shortDescription": "Read the clue, pick the right letters and fill in the missing word.",
+  "description": [
+    "Word Fill is a clever word game where logic, vocabulary and clues come together. Choose from the given letters, fill in the blanks and solve word puzzles across many themes.",
+    "Play one theme or mix several together for an extra challenge. It works offline."
+  ],
+  "highlights": [
+    "A helpful clue for every word",
+    "Themes such as animals, food, geography, nature, space and vehicles",
+    "Mixed Mode with all themes at random",
+    "Learn new words as you play"
+  ],
+  "categories": ["Puzzle", "Word"],
+  "platforms": ["ios"],
+  "stores": {
+    "appStore": "https://apps.apple.com/us/app/word-fill-fun-puzzle-game/id6758288740"
+  },
+  "status": "released",
+  "topSection": true,
+  "featured": true,
+  "releaseDate": "2026-02-24",
+  "order": 4,
+  "containsAds": true,
+  "ageRating": "4+ (App Store)",
+  "color": "#d9efff"
+}

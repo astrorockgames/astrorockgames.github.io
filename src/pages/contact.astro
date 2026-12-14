@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import SpaceDecor from '../components/SpaceDecor.astro';
+import { SITE } from '../lib/site';
+
+const mail = (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+const topics = [
+  { title: 'Players and parents', text: 'Questions about a game, help with a problem, or ideas.', subject: 'Game support', color: 'var(--blue-soft)' },
+  { title: 'Business and press', text: 'Publishers, creators, influencers and partners.', subject: 'Business enquiry', color: 'var(--pink-soft)' },
+  { title: 'Privacy', text: 'Privacy questions and data deletion requests.', subject: 'Privacy request', color: 'var(--green-soft)' },
+];
+---
+<Base path="/contact" title="Contact" description="Contact Astro Rock Games about our games, business partnerships, press or privacy.">
+  <section class="page-head">
+    <SpaceDecor />
+    <div class="wrap">
+      <h1>Contact</h1>
+      <p class="lead">Write to us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="grid">
+        {topics.map(({ title, text, subject, color }) => (
+          <li class="topic" style={`background:${color}`}>
+            <h2>{title}</h2>
+            <p>{text}</p>
+            <a class="button button--white" href={mail(subject)}>Email us<span class="visually-hidden">: {title}</span></a>
+          </li>
+        ))}
+      </ul>
+      <p class="center note">{SITE.name}, {SITE.location}. Children: please ask a parent or guardian before you write to us.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .topic { display: flex; flex-direction: column; align-items: flex-start; border-radius: var(--radius); padding: 1.75rem; }
+  .topic h2 { font-size: 1.6rem; }
+  .topic .button { margin-top: auto; }
+  .note { margin-top: 2.5rem; color: var(--ink-soft); }
+</style>

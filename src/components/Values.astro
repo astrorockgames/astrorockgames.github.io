@@ -1,0 +1,26 @@
+---
+const values = [
+  { title: 'Safe', text: 'Games made with families in mind.', color: 'var(--green-soft)', path: 'M12 2l8 3v6c0 5-3.4 9.3-8 11-4.600-1.700-8-6-8-11V5z' },
+  { title: 'Creative', text: 'Fresh ideas that invite you to play your own way.', color: 'var(--blue-soft)', path: 'M12 2c4 3 5 8 4 13H8C7 10 8 5 12 2zm-4 10l-4 6h4zm8 0l4 6h-4zM9 17h6l-3 5z' },
+  { title: 'Fun', text: 'Easy to pick up, hard to put down.', color: 'var(--yellow-soft)', path: 'M12 2a10 10 0 100 20 10 10 0 000-20zM8 8a1.500 1.500 0 110 3 1.500 1.500 0 010-3zm8 0a1.500 1.500 0 110 3 1.500 1.500 0 010-3zm-9.500 5h11a5.500 5.500 0 01-11 0z' },
+];
+---
+<ul class="values">
+  {values.map(({ title, text, color, path }) => (
+    <li class="reveal">
+      <span class="badge" style={`background:${color}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d={path} /></svg>
+      </span>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .values { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); list-style: none; margin: 2rem 0 0; padding: 0; }
+  li { background: var(--white); border-radius: var(--radius); padding: 1.75rem 1.25rem; box-shadow: var(--shadow); }
+  .badge { display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; margin-bottom: 0.75rem; }
+  svg { width: 40px; height: 40px; fill: var(--ink); }
+  p { margin: 0; color: var(--ink-soft); }
+</style>

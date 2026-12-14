@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import SpaceDecor from '../components/SpaceDecor.astro';
+---
+<Base path="/404" title="Page not found" noindex>
+  <section class="page-head lost">
+    <SpaceDecor />
+    <div class="wrap">
+      <h1>Lost in space</h1>
+      <p class="lead">We could not find that page.</p>
+      <div class="button-row">
+        <a class="button" href="/">Go home</a>
+        <a class="button button--white" href="/games/">Our Games</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost { min-height: 60vh; display: grid; align-items: center; }
+  .button-row { justify-content: center; }
+</style>

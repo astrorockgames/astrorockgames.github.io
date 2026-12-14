@@ -1,0 +1,28 @@
+{
+  "name": "Radar Pong",
+  "storeName": "Pong Clash - Arcade Fun Games",
+  "shortDescription": "A retro radar-screen spin on Pong where you control both paddles.",
+  "description": [
+    "Radar Pong is a relaxing yet challenging endless arcade game that puts a retro spin on the legendary game of Pong.",
+    "Inspired by the aesthetic of old-school CRT monitors, Radar Pong brings a unique visual and auditory vibe to a timeless gameplay concept, offering something both nostalgic and refreshingly new. No Wi-Fi needed!",
+    "Instead of the traditional one-on-one setup, you control both paddles, positioned opposite each other, and keep a glowing blip bouncing between them. It is a game of rhythm, timing and focus. How long can you keep the signal alive?"
+  ],
+  "highlights": [
+    "Dual paddle control",
+    "Endless mode that gradually speeds up",
+    "Green CRT radar look",
+    "Ambient retro soundtrack"
+  ],
+  "categories": ["Arcade", "Casual"],
+  "platforms": ["ios"],
+  "stores": {
+    "appStore": "https://apps.apple.com/us/app/pong-clash-arcade-fun-games/id6749465671"
+  },
+  "status": "released",
+  "featured": true,
+  "releaseDate": "2025-08-12",
+  "order": 2,
+  "containsAds": true,
+  "ageRating": "4+ (App Store)",
+  "color": "#d8f5de"
+}

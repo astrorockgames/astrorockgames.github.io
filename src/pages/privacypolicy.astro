@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content, frontmatter, getHeadings } from '../../content/pages/privacy-policy.md';
+
+const sections = getHeadings().filter((h) => h.depth === 2);
+const isDraft = frontmatter.status === 'draft';
+const updated = new Date(frontmatter.lastUpdated).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+---
+<Base path="/privacypolicy" title="Privacy Policy" description="How Astro Rock Games handles information on our website, mobile games and VR and mixed reality games, including children's privacy.">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p>Last updated: {updated}</p>
+    </div>
+  </section>
+
+  <div class="section">
+    <div class="wrap narrow">
+      {isDraft && (
+        <p class="draft">
+          <strong>Draft.</strong> This policy is still being completed and has not yet been reviewed by a legal
+          professional. Questions? Email{' '}
+          <a href="mailto:astrorockgames@gmail.com">astrorockgames@gmail.com</a>.
+        </p>
+      )}
+      <nav class="panel toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol>
+          {sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}
+        </ol>
+      </nav>
+      <article class="policy">
+        <Content />
+      </article>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .draft { background: var(--yellow-soft); border-radius: var(--radius-sm); padding: 1rem 1.25rem; }
+  .toc h2 { font-size: 1.4rem; }
+  .toc ol { columns: 2 240px; margin: 0; padding-left: 1.4rem; }
+  .toc a { display: inline-block; padding-block: 0.25rem; }
+  .policy :global(h2) { font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); margin-top: 2.5rem; scroll-margin-top: 90px; }
+  .policy :global(#a-note-for-kids) { background: var(--blue-soft); border-radius: var(--radius-sm); padding: 0.6rem 1rem; }
+  .policy :global(table) { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 1.5rem; }
+  .policy :global(th), .policy :global(td) { border: 2px solid #d9d6e6; padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; min-width: 9rem; }
+  .policy :global(th) { background: var(--blue-soft); }
+</style>

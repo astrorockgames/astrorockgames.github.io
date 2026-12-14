@@ -1,0 +1,27 @@
+{
+  "name": "Treasure Hunt",
+  "storeName": "Treasure Hunt Memory Maze Game",
+  "shortDescription": "Remember the glowing path, then find your way through the maze to the treasure.",
+  "description": [
+    "Treasure Hunt: Memory Maze is a fun and challenging brain game that tests your memory and focus in a maze full of surprises! Can you remember the way to the treasure?",
+    "Each level gets more difficult than the previous one. Play the game and boost your focus, memory and concentration."
+  ],
+  "highlights": [
+    "Watch the path: the glowing route is shown for a few seconds",
+    "Memorise it before it disappears",
+    "Find the treasure using memory and logic",
+    "Each level is harder than the last"
+  ],
+  "categories": ["Puzzle", "Casual"],
+  "platforms": ["ios"],
+  "stores": {
+    "appStore": "https://apps.apple.com/us/app/treasure-hunt-memory-maze-game/id6753106786"
+  },
+  "status": "released",
+  "featured": true,
+  "releaseDate": "2025-10-27",
+  "order": 3,
+  "containsAds": true,
+  "ageRating": "4+ (App Store)",
+  "color": "#fff3bf"
+}

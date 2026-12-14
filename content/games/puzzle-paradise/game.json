@@ -1,0 +1,28 @@
+{
+  "name": "Puzzle Paradise",
+  "storeName": "Jigsaw Paradise Create puzzles",
+  "shortDescription": "Jigsaw puzzles from easy to expert, plus puzzles made from your own pictures.",
+  "description": [
+    "The ultimate destination for puzzle lovers! Solve a variety of puzzles, from easy to expert levels, and challenge yourself with new ones added regularly.",
+    "Use power-ups to boost your progress and unlock unique puzzle themes for a personalised experience. Want to add your own twist? Create puzzles using your own images and share the fun!"
+  ],
+  "highlights": [
+    "Puzzles from easy to expert levels",
+    "Make puzzles from your own pictures",
+    "Themes including animals, cities, landmarks and nature",
+    "Power-ups to help you along"
+  ],
+  "categories": ["Puzzle", "Casual"],
+  "platforms": ["ios", "android"],
+  "stores": {
+    "appStore": "https://apps.apple.com/us/app/jigsaw-paradise-create-puzzles/id6749465326",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.astrorock.jigsaw.puzzle.paradise.game"
+  },
+  "status": "released",
+  "featured": true,
+  "releaseDate": "2025-09-14",
+  "order": 1,
+  "containsAds": true,
+  "ageRating": "4+ (App Store)",
+  "color": "#ffe4d5"
+}

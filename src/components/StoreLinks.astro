@@ -1,0 +1,27 @@
+---
+import { STORES } from '../lib/platforms';
+import type { Game } from '../lib/games';
+const { game } = Astro.props as { game: Game };
+---
+{game.links.length > 0 && (
+  <ul class="stores">
+    {game.links.map(({ id, url }) => (
+      <li>
+        <a href={url} target="_blank" rel="noopener">
+          <small>{STORES[id].small}</small>
+          <strong>{STORES[id].name}</strong>
+          <span class="visually-hidden">: {game.name} (opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .stores { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
+  li { flex: 1 1 130px; max-width: 220px; }
+  a { display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 0.4rem 1rem; border-radius: var(--radius-sm); background: var(--ink); color: var(--white); text-decoration: none; line-height: 1.2; transition: translate 0.15s; }
+  a:hover { translate: 0 -3px; }
+  small { font-size: 0.72rem; opacity: 0.85; }
+  strong { font: 600 1.05rem var(--font-head); }
+</style>

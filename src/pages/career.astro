@@ -1,0 +1,15 @@
+---
+/* The old site used /career. This keeps that address working. */
+const target = new URL('/careers', Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Careers | Astro Rock Games</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content="0; url=/careers" />
+  </head>
+  <body><p><a href="/careers">Careers has moved here.</a></p></body>
+</html>

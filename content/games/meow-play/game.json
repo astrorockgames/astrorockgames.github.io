@@ -1,0 +1,28 @@
+{
+  "name": "Meow Play",
+  "storeName": "Meow Play – Games for Cats",
+  "shortDescription": "Turn your screen into your cat's favourite toy, with things to chase and tap.",
+  "description": [
+    "Keep your cat active, curious and entertained with interactive games designed especially for cats.",
+    "Whether your cat loves chasing laser dots, butterflies or bouncing toys, Meow Play turns your screen into an interactive playground. Just open it and let your cat have fun."
+  ],
+  "highlights": [
+    "Interactive tap and chase games",
+    "Smooth animations designed for cat vision",
+    "Touch-responsive objects",
+    "Great for indoor cats"
+  ],
+  "categories": ["Casual", "Pets"],
+  "platforms": ["ios"],
+  "stores": {
+    "appStore": "https://apps.apple.com/us/app/meow-play-games-for-cats/id6757266075"
+  },
+  "status": "released",
+  "topSection": true,
+  "featured": true,
+  "releaseDate": "2026-04-12",
+  "order": 5,
+  "containsAds": true,
+  "ageRating": "4+ (App Store)",
+  "color": "#ffe8cc"
+}

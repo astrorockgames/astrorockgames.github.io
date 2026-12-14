@@ -1,0 +1,23 @@
+{
+  "name": "Dress-Up Friends",
+  "shortDescription": "Create your own friends, dress them up and play out stories with them.",
+  "description": [
+    "Dress-Up Friends is a creative dress-up and story game for children, about ages 5 to 9. Choose hair, faces, colours and outfits to make friends that are totally yours.",
+    "Then take them exploring, run a café, paint and play in pretend-play places, and record a video of the story you make up.",
+    "The game is free to play. Some content needs a one-time Premium purchase."
+  ],
+  "highlights": [
+    "400+ items: outfits, hats, shoes, glasses and more",
+    "Save up to 100 friends",
+    "10 photo places and 4 story places",
+    "Act out your own stories and record them"
+  ],
+  "categories": ["Creative", "Casual"],
+  "platforms": ["ios", "android"],
+  "stores": {},
+  "status": "coming-soon",
+  "topSection": true,
+  "order": 6,
+  "containsAds": true,
+  "color": "#ffdcee"
+}

@@ -1,0 +1,46 @@
+---
+/* The game's icon, name and store buttons. */
+import { Image } from 'astro:assets';
+import PlatformChips from './PlatformChips.astro';
+import StoreLinks from './StoreLinks.astro';
+import Wave from './Wave.astro';
+import type { Game } from '../lib/games';
+
+const { game } = Astro.props as { game: Game };
+---
+<section class="hero" style={`--tint:${game.color}`}>
+  <div class="wrap intro">
+    <a class="back" href="/games/"><span aria-hidden="true">←</span> All games</a>
+    <Image class="icon" src={game.icon} alt={`${game.name} icon`} width={360} height={360} loading="eager" />
+    <h1>
+      {game.logo ? <Image class="logo" src={game.logo} alt={game.name} width={520} loading="eager" /> : game.name}
+    </h1>
+    {game.storeName && game.storeName !== game.name && <p class="aka">In the stores as “{game.storeName}”</p>}
+    <PlatformChips game={game} />
+    <p class="lead">{game.shortDescription}</p>
+    {game.status === 'coming-soon' ? (
+      <p class="download">Coming soon. Check back!</p>
+    ) : (
+      <>
+        <p class="download">Download now!</p>
+        <StoreLinks game={game} />
+      </>
+    )}
+  </div>
+  <Wave />
+</section>
+
+<style>
+  .hero { background: var(--tint); text-align: center; }
+  .back { align-self: flex-start; display: inline-block; padding-block: 0.6rem; font-weight: 800; color: var(--ink); }
+  .intro { display: flex; flex-direction: column; align-items: center; padding-block: 1rem 1.5rem; }
+  .intro :global(.icon) { width: clamp(130px, 18vw, 190px); margin-block: 0.5rem 1.25rem; border-radius: 24%; border: 6px solid var(--white); box-shadow: 0 14px 30px rgb(20 18 31 / 0.25); }
+  h1 { font-size: clamp(2.5rem, 1.5rem + 4.5vw, 5rem); }
+  h1 :global(.logo) { width: min(100%, 520px); margin-inline: auto; }
+  .aka { color: var(--ink-soft); font-weight: 700; }
+  .intro :global(.chips) { justify-content: center; }
+  .lead { max-width: 38rem; color: var(--ink); }
+  .download { font: 600 1.6rem var(--font-head); margin: 0.5rem 0 0.75rem; }
+  .intro :global(.stores) { justify-content: center; width: 100%; }
+  .intro :global(.stores li) { flex: 0 1 210px; }
+</style>

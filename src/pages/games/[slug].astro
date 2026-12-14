@@ -1,0 +1,120 @@
+---
+import { getImage, Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import GameCard from '../../components/GameCard.astro';
+import GameHero from '../../components/GameHero.astro';
+import Wave from '../../components/Wave.astro';
+import { getGames, relatedTo, type Game } from '../../lib/games';
+import { PLATFORMS } from '../../lib/platforms';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const games = await getGames();
+  return games.map((game) => ({ params: { slug: game.slug }, props: { game, related: relatedTo(game, games) } }));
+}
+const { game, related } = Astro.props as { game: Game; related: Game[] };
+
+const released = game.releaseDate
+  ? new Date(`${game.releaseDate}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  : undefined;
+const iconUrl = (await getImage({ src: game.icon, width: 512, height: 512, format: 'png' })).src;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['VideoGame', 'MobileApplication'].slice(0, game.groups.includes('mobile') ? 2 : 1),
+    name: game.name,
+    ...(game.storeName && { alternateName: game.storeName }),
+    description: game.shortDescription,
+    url: absolute(game.url),
+    image: absolute(iconUrl),
+    genre: game.categories,
+    gamePlatform: game.platforms.map((p) => PLATFORMS[p].label),
+    ...(game.groups.includes('mobile') && { applicationCategory: 'GameApplication', operatingSystem: game.platforms.map((p) => PLATFORMS[p].label).join(', ') }),
+    ...(game.releaseDate && { datePublished: game.releaseDate }),
+    ...(game.links.length && { sameAs: game.links.map((l) => l.url) }),
+    publisher: { '@type': 'Organization', name: SITE.name, url: Astro.site!.href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
+      { '@type': 'ListItem', position: 2, name: 'Our Games', item: absolute('/games/') },
+      { '@type': 'ListItem', position: 3, name: game.name, item: absolute(game.url) },
+    ],
+  },
+];
+---
+<Base path={game.url} title={game.name} description={game.shortDescription} image={`/og/${game.slug}.png`} imageAlt={`${game.name} game icon`} schema={schema}>
+  <GameHero game={game} />
+
+  {game.screenshots.length > 0 && (
+    <section class="section preview" aria-labelledby="preview">
+      <div class="wrap">
+        <h2 id="preview" class="center stars">Preview</h2>
+        <Gallery images={game.screenshots} name={game.name} />
+      </div>
+    </section>
+  )}
+
+  <Wave color="var(--white)" />
+  <section class="section about" aria-labelledby="about-game">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="about-game">About This Game</h2>
+        {game.description.map((paragraph) => <p>{paragraph}</p>)}
+        {game.highlights.length > 0 && (
+          <ul class="highlights">
+            {game.highlights.map((item) => <li>{item}</li>)}
+          </ul>
+        )}
+      </div>
+      <aside aria-label="Game details">
+        <Image class:list={['character', { round: !game.character }]} src={game.character ?? game.icon} alt="" width={380} />
+        <div class="panel" style={`background:${game.color}`}>
+          <h3>Good to know</h3>
+          <dl>
+            <dt>Platforms</dt><dd>{game.platforms.map((p) => PLATFORMS[p].label).join(', ')}</dd>
+            <dt>Category</dt><dd>{game.categories.join(', ')}</dd>
+            {released && <><dt>Released</dt><dd>{released}</dd></>}
+            {game.ageRating && <><dt>Age rating</dt><dd>{game.ageRating}</dd></>}
+            {game.containsAds !== undefined && <><dt>Ads</dt><dd>{game.containsAds ? 'Contains ads' : 'No ads'}</dd></>}
+          </dl>
+          <p><a href="/privacypolicy">Privacy Policy for parents</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section band-blue" aria-labelledby="related">
+      <div class="wrap">
+        <h2 id="related" class="center">More games to try</h2>
+        <ul class="grid">
+          {related.map((other) => <GameCard game={other} />)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .preview { padding-top: 1.5rem; }
+  .stars::before, .stars::after { content: '★'; color: var(--yellow); display: inline-block; margin: 0 0.6rem; rotate: -12deg; font-size: 0.8em; }
+  .stars::after { color: var(--pink); rotate: 14deg; }
+  .about { background: var(--white); padding-top: 2rem; }
+  .about-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: 1.4fr 1fr; } }
+  aside { display: grid; gap: 1.5rem; justify-items: center; }
+  aside :global(.character) { width: min(100%, 320px); height: auto; }
+  aside :global(.character.round) { width: min(60%, 240px); border-radius: 24%; rotate: 4deg; box-shadow: 0 16px 34px rgb(20 18 31 / 0.2); }
+  .panel { width: 100%; box-shadow: none; }
+  .highlights { padding-left: 1.2rem; }
+  .highlights li { margin-bottom: 0.4rem; }
+  .highlights li::marker { color: var(--orange); content: '★  '; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 0 0 1rem; }
+  dt { font-weight: 800; }
+  dd { margin: 0; }
+</style>

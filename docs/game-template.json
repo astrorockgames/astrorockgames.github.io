@@ -1,0 +1,21 @@
+{
+  "name": "My New Game",
+  "shortDescription": "One sentence about the game (180 characters at most).",
+  "description": [
+    "First paragraph.",
+    "Second paragraph."
+  ],
+  "highlights": ["Something fun", "Something else"],
+  "categories": ["Puzzle"],
+  "platforms": ["ios", "android"],
+  "stores": {
+    "appStore": "",
+    "googlePlay": ""
+  },
+  "status": "coming-soon",
+  "featured": false,
+  "topSection": false,
+  "releaseDate": "",
+  "order": 4,
+  "color": "#d8f1ff"
+}

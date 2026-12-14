@@ -1,0 +1,9 @@
+---
+import { PLATFORMS } from '../lib/platforms';
+import type { Game } from '../lib/games';
+const { game } = Astro.props as { game: Game };
+---
+<ul class="chips" aria-label="Platforms">
+  {game.status === 'coming-soon' && <li class="chip chip--soon">Coming soon</li>}
+  {game.platforms.map((id) => <li class="chip">{PLATFORMS[id].label}</li>)}
+</ul>

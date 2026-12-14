@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import SpaceDecor from '../../components/SpaceDecor.astro';
+import { getGames, released, upcoming } from '../../lib/games';
+import { GROUPS } from '../../lib/platforms';
+
+const games = await getGames();
+const out = released(games);
+const soon = upcoming(games);
+
+// Filters appear automatically once there is more than one choice.
+const platforms = Object.entries(GROUPS)
+  .filter(([key]) => games.some((g) => g.groups.includes(key)))
+  .map(([value, label]) => ({ value: value as string, label: label as string }));
+const genres = [...new Set(games.flatMap((g) => g.categories))].sort();
+const filters = [
+  ...(platforms.length > 1 ? platforms : []),
+  ...(genres.length > 1 ? genres.map((g) => ({ value: g.toLowerCase(), label: g })) : []),
+];
+---
+<Base path="/games/" title="Our Games" description="All games from Astro Rock Games: puzzle, arcade and family games, with platforms and store links.">
+  <section class="page-head">
+    <SpaceDecor />
+    <div class="wrap">
+      <h1>Our Games</h1>
+      <p class="lead">Every game we have launched, all in one place.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {filters.length > 0 && (
+        <div class="filters" role="group" aria-label="Filter games" hidden>
+          <button type="button" aria-pressed="true" data-filter="">All</button>
+          {filters.map((f) => <button type="button" aria-pressed="false" data-filter={f.value}>{f.label}</button>)}
+        </div>
+      )}
+      <p class="visually-hidden" role="status" id="filter-status"></p>
+
+      {out.length > 0 && (
+        <div data-group>
+          <h2>Out now</h2>
+          <ul class="grid">
+            {out.map((game, i) => <GameCard game={game} eager={i === 0} />)}
+          </ul>
+        </div>
+      )}
+      {soon.length > 0 && (
+        <div data-group class="soon">
+          <h2>Coming soon</h2>
+          <ul class="grid">
+            {soon.map((game) => <GameCard game={game} />)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.filters');
+  if (bar) {
+    bar.hidden = false;
+    bar.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-filter]');
+      if (!button) return;
+      const wanted = button.dataset.filter!;
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>('[data-group]').forEach((group) => {
+        let inGroup = 0;
+        group.querySelectorAll<HTMLElement>('[data-filters]').forEach((card) => {
+          card.hidden = wanted !== '' && !card.dataset.filters!.split('|').includes(wanted);
+          if (!card.hidden) inGroup++;
+        });
+        group.hidden = inGroup === 0;
+        shown += inGroup;
+      });
+      document.getElementById('filter-status')!.textContent = `${shown} ${shown === 1 ? 'game' : 'games'} shown`;
+    });
+  }
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 2.5rem; }
+  .filters[hidden] { display: none; }
+  button { min-height: 46px; padding: 0 1.25rem; border: 0; box-shadow: var(--shadow-small); border-radius: 999px; background: var(--white); color: var(--ink); font: 600 1rem var(--font-head); cursor: pointer; }
+  button[aria-pressed='true'] { background: var(--yellow); }
+  [data-group] :global(li[hidden]) { display: none; }
+  .soon { margin-top: 3.5rem; }
+</style>

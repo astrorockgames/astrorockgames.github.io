@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import PlatformChips from './PlatformChips.astro';
+import StoreLinks from './StoreLinks.astro';
+import type { Game } from '../lib/games';
+
+interface Props { game: Game; heading?: 'h2' | 'h3'; eager?: boolean }
+const { game, heading = 'h3', eager = false } = Astro.props;
+const Heading = heading;
+const filters = [...game.groups, ...game.categories.map((c) => c.toLowerCase())].join('|');
+---
+<li class="card reveal" data-filters={filters}>
+  <a class:list={['art', { 'has-cover': game.cover }]} href={game.url} style={`--tint:${game.color}`} tabindex="-1" aria-hidden="true">
+    {game.cover ? (
+      <Image src={game.cover} alt="" widths={[360, 640, 900]} sizes="(min-width: 700px) 400px, 92vw" loading={eager ? 'eager' : 'lazy'} />
+    ) : (
+      <Image class="icon" src={game.icon} alt="" width={440} height={440} loading={eager ? 'eager' : 'lazy'} />
+    )}
+  </a>
+  <div class="body">
+    <Heading class="title"><a href={game.url}>{game.name}</a></Heading>
+    <PlatformChips game={game} />
+    <p>{game.shortDescription}</p>
+    <div class="actions">
+      <StoreLinks game={game} />
+      <a class="more" href={game.url}>More about {game.name} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</li>
+
+<style>
+  .card { display: flex; flex-direction: column; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: translate 0.2s, box-shadow 0.2s; }
+  .card:hover { translate: 0 -6px; box-shadow: 0 18px 40px rgb(20 18 31 / 0.16); }
+  .art { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--tint); overflow: hidden; }
+  .art :global(.icon) { width: 62%; border-radius: 22%; rotate: -3deg; transition: rotate 0.25s, scale 0.25s; }
+  .card:hover .art :global(.icon) { rotate: 2deg; scale: 1.05; }
+  .has-cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .body { display: flex; flex-direction: column; flex: 1; padding: 1.4rem; }
+  .title { margin-bottom: 0.6rem; }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 4px; }
+  .actions { margin-top: auto; }
+  .more { display: inline-block; margin-top: 0.75rem; padding-block: 0.4rem; font-weight: 800; }
+</style>

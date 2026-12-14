@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import GameCard from '../components/GameCard.astro';
+import SpaceDecor from '../components/SpaceDecor.astro';
+import Wave from '../components/Wave.astro';
+import Values from '../components/Values.astro';
+import logo from '../assets/logo-mark.png';
+import { featured, getGames, upcoming } from '../lib/games';
+import { SITE } from '../lib/site';
+
+const games = await getGames();
+const top = featured(games);
+const soon = upcoming(games);
+// Icons around the mascot: games with "topSection": true (six at most).
+const picked = games.filter((g) => g.topSection);
+const orbit = (picked.length ? picked : top.length ? top : games).slice(0, 6);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: Astro.site!.href,
+    logo: new URL('/favicon-512.png', Astro.site).href,
+    email: SITE.email,
+    description: SITE.description,
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site!.href },
+];
+---
+<Base path="/" schema={schema}>
+  <section class="hero">
+    <SpaceDecor />
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <p class="eyebrow">Independent game studio</p>
+        <h1>Playful games for curious explorers</h1>
+        <p class="lead">We are {SITE.name}. We make colourful games for mobile, VR, mixed reality and PC.</p>
+        <div class="button-row">
+          <a class="button" href="/games/">Explore Our Games</a>
+          <a class="button button--white" href="/about">Meet the studio</a>
+        </div>
+      </div>
+      <div class="orbit">
+        <Image class="mascot" src={logo} alt="Astro Rock Games astronaut mascot" widths={[320, 520, 760]} sizes="(min-width: 800px) 440px, 80vw" loading="eager" fetchpriority="high" />
+        {orbit.map((game, i) => (
+          <a class={`moon m${i}`} href={game.url}>
+            <Image src={game.icon} alt={game.name} width={220} height={220} loading="eager" />
+          </a>
+        ))}
+      </div>
+    </div>
+    <Wave />
+  </section>
+
+  <section class="section" aria-labelledby="featured">
+    <div class="wrap">
+      <div class="center">
+        <h2 id="featured">Featured games</h2>
+        <p class="lead">Pick a mission and jump in.</p>
+      </div>
+      <ul class="grid">
+        {top.map((game) => <GameCard game={game} />)}
+      </ul>
+      <p class="center after"><a class="button button--pink" href="/games/">See all games</a></p>
+    </div>
+  </section>
+
+  {soon.length > 0 && (
+    <section class="section band-yellow" aria-labelledby="upcoming">
+      <div class="wrap">
+        <h2 id="upcoming" class="center">Coming soon</h2>
+        <ul class="grid">
+          {soon.map((game) => <GameCard game={game} />)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <Wave color="var(--pink-soft)" />
+  <section class="section band-pink" aria-labelledby="about">
+    <div class="wrap center">
+      <h2 id="about">Who are we?</h2>
+      <p class="lead narrow intro">We are a team of space explorers, artists and coders. We build games that are safe and totally awesome.</p>
+      <Values />
+      <p class="after"><a class="button button--white" href="/about">More about us</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="panel partner reveal">
+        <div>
+          <h2>Publisher, creator or partner?</h2>
+          <p>We would love to hear from you. Tell us about your idea, channel or platform.</p>
+        </div>
+        <a class="button" href="/contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: var(--blue-soft); }
+  .hero-grid { position: relative; display: grid; gap: 1rem; align-items: center; padding-block: clamp(2rem, 6vw, 5rem); }
+  @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.05fr 1fr; } }
+  .copy { text-align: center; }
+  .copy .button-row { justify-content: center; }
+  .copy .lead { max-width: 34rem; margin-inline: auto; }
+  @media (min-width: 860px) {
+    .copy { text-align: left; }
+    .copy .button-row { justify-content: flex-start; }
+    .copy .lead { margin-inline: 0; }
+  }
+  .eyebrow { display: inline-block; background: var(--white); box-shadow: var(--shadow-small); border-radius: 999px; padding: 0.2rem 1rem; font-weight: 800; font-size: 0.85rem; }
+  .orbit { position: relative; width: min(100%, 500px); aspect-ratio: 1; margin-inline: auto; }
+  .orbit::before { content: ''; position: absolute; inset: 9%; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 clamp(12px, 3vw, 26px) rgb(255 255 255 / 0.45); }
+  .orbit :global(.mascot) { position: absolute; top: 50%; left: 50%; translate: -52% -52%; width: 66%; height: auto; }
+  .moon { position: absolute; width: 27%; rotate: var(--tilt); transition: scale 0.2s; }
+  .moon :global(img) { width: 100%; border-radius: 24%; box-shadow: 0 10px 20px rgb(20 18 31 / 0.22); }
+  .moon:hover { scale: 1.1; }
+  .m0 { top: 2%; left: 2%; --tilt: -9deg; }
+  .m1 { top: 6%; right: 1%; --tilt: 10deg; }
+  .m2 { bottom: 3%; right: 8%; --tilt: -4deg; }
+  .m3 { bottom: 4%; left: 6%; --tilt: 8deg; }
+  /* With three icons the third one sits nearer the middle. */
+  .orbit:not(:has(.m3)) .m2 { bottom: 0; right: 26%; }
+  /* With five icons: two at the top, two at the sides and one below. */
+  .orbit:has(.m4) .moon { width: 25%; }
+  .orbit:has(.m4) .m2 { bottom: 15%; right: 0; }
+  .orbit:has(.m4) .m3 { bottom: 16%; left: 0; }
+  .m4 { bottom: -1%; left: 37.5%; --tilt: 4deg; }
+  /* With six icons: an even ring around the mascot. */
+  .orbit:has(.m5) .moon { width: 23%; inset: auto; }
+  .orbit:has(.m5) .m0 { top: -1%; left: 38.5%; }
+  .orbit:has(.m5) .m1 { top: 17%; right: 1%; }
+  .orbit:has(.m5) .m2 { bottom: 15%; right: 1%; }
+  .orbit:has(.m5) .m3 { bottom: -1%; left: 38.5%; }
+  .orbit:has(.m5) .m4 { bottom: 15%; left: 1%; }
+  .orbit:has(.m5) .m5 { top: 17%; left: 1%; --tilt: -7deg; }
+  .orbit:has(.m5) :global(.mascot) { width: 60%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .moon { animation: bob 6s ease-in-out infinite; }
+    .m1 { animation-delay: -2s; }
+    .m2 { animation-delay: -4s; }
+    .m3 { animation-delay: -1s; }
+    .m4 { animation-delay: -3s; }
+    .m5 { animation-delay: -5s; }
+  }
+  @keyframes bob { 50% { translate: 0 -10px; } }
+  .after { margin-top: 2.5rem; margin-bottom: 0; text-align: center; }
+  .intro { margin-inline: auto; }
+  .partner { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; background: var(--green-soft); }
+  .partner h2 { margin-bottom: 0.3rem; }
+  .partner p { margin: 0; }
+</style>

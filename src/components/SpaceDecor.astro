@@ -1,0 +1,46 @@
+---
+/* Decorative stars, a planet and a rocket. Hidden from screen readers. */
+const { rocket = true } = Astro.props;
+---
+<div class="decor" aria-hidden="true">
+  <svg class="star s1" viewBox="0 0 24 24"><path d="M12 1l3 7.5L23 12l-8 3.5L12 23l-3-7.5L1 12l8-3.5z" /></svg>
+  <svg class="star s2" viewBox="0 0 24 24"><path d="M12 1l3 7.5L23 12l-8 3.5L12 23l-3-7.5L1 12l8-3.5z" /></svg>
+  <svg class="star s3" viewBox="0 0 24 24"><path d="M12 1l3 7.5L23 12l-8 3.5L12 23l-3-7.5L1 12l8-3.5z" /></svg>
+  <svg class="planet" viewBox="0 0 120 90">
+    <circle cx="60" cy="45" r="30" fill="#fe95bd" />
+    <circle cx="50" cy="36" r="7" fill="#ffc4da" />
+    <ellipse cx="60" cy="50" rx="56" ry="13" fill="none" stroke="#00aefd" stroke-width="5" transform="rotate(-14 60 50)" />
+  </svg>
+  {rocket && (
+    <svg class="rocket" viewBox="0 0 60 100">
+      <path d="M30 3C47 20 48 48 42 72H18C12 48 13 20 30 3z" fill="#fff" stroke="#00aefd" stroke-width="4" stroke-linejoin="round" />
+      <circle cx="30" cy="36" r="9" fill="#00aefd" stroke="#00aefd" stroke-width="4" />
+      <path d="M18 52L5 76h14M42 52l13 24H41" fill="#fe5900" stroke="#00aefd" stroke-width="4" stroke-linejoin="round" />
+      <path d="M22 76q8 26 16 0z" fill="#fde000" />
+    </svg>
+  )}
+</div>
+
+<style>
+  .decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  svg { position: absolute; }
+  .star { fill: #fde000; width: 28px; }
+  .s1 { top: 12%; left: 7%; }
+  .s2 { top: 68%; left: 45%; width: 18px; fill: #fff; }
+  .s3 { top: 18%; right: 9%; width: 22px; fill: #fe95bd; }
+  .planet { width: clamp(60px, 9vw, 130px); left: -10px; bottom: 9%; }
+  .rocket { width: clamp(34px, 4.5vw, 62px); right: 4%; bottom: 12%; transform: rotate(28deg); }
+  @media (max-width: 640px) {
+    .planet { opacity: 0.55; left: -28px; }
+    .rocket { opacity: 0.55; right: -4px; bottom: 4%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .star { animation: twinkle 4s ease-in-out infinite; }
+    .s2 { animation-delay: -1.5s; }
+    .s3 { animation-delay: -2.8s; }
+    .planet, .rocket { animation: float 7s ease-in-out infinite; }
+    .rocket { animation-delay: -3s; }
+  }
+  @keyframes twinkle { 50% { opacity: 0.4; scale: 0.75; } }
+  @keyframes float { 50% { translate: 0 -12px; } }
+</style>
