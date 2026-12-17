@@ -1,0 +1,40 @@
+{
+  "name": "Shotgun Party",
+  "storeName": "Shotgun Party: Mixed Reality Zombies",
+  "shortDescription": "A mixed reality zombie survival game where your room is the arena. Hand-load the shotgun, slice with a katana and blow the horde apart with a cannon.",
+  "description": [
+    "Shotgun Party is a mixed reality zombie survival game. Your room is the arena: zombies use your walls, floor, doors and furniture. Pull a shotgun from your left shoulder and feed shells in by hand, draw a katana from your right shoulder, or place a cannon on your floor, aim the barrel, wait out the 5-second fuse and blow the horde apart.",
+    "Face Walkers, Runners and hulking Brutes, spot glowing ammo through walls and chain slow-mo multi-kills into combos."
+  ],
+  "highlights": [
+    "Hand-load every shell",
+    "A katana and a cannon alongside the shotgun",
+    "Walkers, Runners and hulking Brutes",
+    "Slow-mo multi-kills and combo chains",
+    "Early Access on Meta Quest 3, 3S and Pro"
+  ],
+  "howToPlay": [
+    "Pull the shotgun from your left shoulder and feed shells in by hand.",
+    "Draw the katana from your right shoulder to slice zombies.",
+    "Place the cannon on the floor, aim the barrel and wait out the 5-second fuse.",
+    "Watch your health bar on your wrist and look for glowing ammo."
+  ],
+  "categories": [
+    "Shooter",
+    "Action",
+    "Survival"
+  ],
+  "platforms": [
+    "meta-quest"
+  ],
+  "stores": {
+    "metaStore": "https://www.meta.com/experiences/shotgun-party-mixed-reality-zombies/1396682143532299/"
+  },
+  "status": "released",
+  "featured": true,
+  "topSection": false,
+  "releaseDate": "2026-10-27",
+  "order": 8,
+  "ageRating": "12+ (Meta Quest, moderate violence)",
+  "color": "#d9f2c8"
+}

@@ -11,7 +11,10 @@ export const GET: APIRoute = async ({ site }) => {
     '/about',
     ...(careers.showPage ? ['/careers'] : []),
     '/contact',
+    '/parents',
+    '/press',
     '/privacypolicy',
+    '/vr-privacy-policy',
   ];
   const urls = paths.map((path) => `  <url><loc>${new URL(path, site).href}</loc></url>`).join('\n');
   return new Response(

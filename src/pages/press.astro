@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SpaceDecor from '../components/SpaceDecor.astro';
+import logo from '../assets/logo.png';
+import logoMark from '../assets/logo-mark.png';
+import { getGames } from '../lib/games';
+import { PLATFORMS } from '../lib/platforms';
+import { SITE } from '../lib/site';
+
+const games = await getGames();
+const kit = '/press-kit';
+const label = (g: (typeof games)[number]) => g.platforms.map((p) => PLATFORMS[p].label).join(', ');
+const date = (iso?: string) => iso
+  ? new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+  : '';
+---
+<Base path="/press" title="Press Kit" description="Logos, game icons, covers and screenshots from Astro Rock Games, free to use for articles, videos and store listings about our games.">
+  <section class="page-head">
+    <SpaceDecor />
+    <div class="wrap">
+      <h1>Press Kit</h1>
+      <p class="lead">Logos, icons, covers and screenshots for articles, videos and store listings about our games.</p>
+      <p><a class="button button--pink" href={`${kit}/astro-rock-games-press-kit.zip`} download>Download everything (ZIP)</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>About {SITE.name}</h2>
+      <p>{SITE.description} We are based in {SITE.location}.</p>
+      <dl class="facts">
+        <dt>Website</dt><dd><a href="https://astrorockgames.com/">astrorockgames.com</a></dd>
+        <dt>Based in</dt><dd>{SITE.location}</dd>
+        <dt>Platforms</dt><dd>Mobile (iOS, Android, Amazon), VR, mixed reality and PC</dd>
+        <dt>Press contact</dt><dd><a href={`mailto:${SITE.email}?subject=Press%20enquiry`}>{SITE.email}</a></dd>
+      </dl>
+      <p>Please credit the game and {SITE.name} when you use these images. For anything else, such as review copies or interviews, write to us.</p>
+    </div>
+  </section>
+
+  <section class="section band-yellow">
+    <div class="wrap">
+      <h2 class="center">Studio logos</h2>
+      <ul class="logos">
+        <li>
+          <Image src={logo} alt={`${SITE.name} logo`} width={220} />
+          <a href={`${kit}/studio/logo.png`} download>Logo (PNG)</a>
+        </li>
+        <li>
+          <Image src={logoMark} alt={`${SITE.name} wide logo`} width={300} />
+          <a href={`${kit}/studio/logo-mark.png`} download>Wide logo (PNG)</a>
+        </li>
+      </ul>
+      <p class="center"><a class="button button--white" href={`${kit}/studio.zip`} download>Download logos (ZIP)</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="center">Our games</h2>
+      <ul class="press-games">
+        {games.map((g) => (
+          <li class="press-game" style={`--tint:${g.color}`}>
+            <Image class="thumb" src={g.icon} alt="" width={140} height={140} loading="lazy" />
+            <div class="info">
+              <h3><a href={g.url}>{g.name}</a></h3>
+              <p class="meta">
+                {label(g)}
+                {g.status === 'coming-soon' ? ' · Coming soon' : g.releaseDate ? ` · Released ${date(g.releaseDate)}` : ''}
+                {g.ageRating ? ` · ${g.ageRating}` : ''}
+              </p>
+              <p>{g.shortDescription}</p>
+              <p class="links">
+                <a class="button button--white" href={`${kit}/${g.slug}.zip`} download>Download kit (ZIP)</a>
+                <a href={`${kit}/${g.slug}/icon.${g.icon.format}`} download>Icon</a>
+                {g.cover && <a href={`${kit}/${g.slug}/cover.${g.cover.format}`} download>Cover</a>}
+                {g.links.map((l) => <a href={l.url} rel="noopener">Store page</a>)}
+              </p>
+              {g.screenshots.length > 0 && <p class="small">Includes {g.screenshots.length} screenshots.</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.25rem; margin-block: 1.25rem; }
+  .facts dt { font-weight: 800; }
+  .facts dd { margin: 0; }
+  .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; list-style: none; padding: 0; margin: 1.5rem 0; }
+  .logos li { display: grid; justify-items: center; gap: 0.75rem; background: var(--white); border-radius: var(--radius); padding: 1.5rem 2rem; box-shadow: var(--shadow); }
+  .logos a { font-weight: 800; }
+  .press-games { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.5rem; }
+  .press-game { display: grid; gap: 1.25rem; align-items: center; background: var(--tint); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-small); }
+  @media (min-width: 640px) { .press-game { grid-template-columns: 140px 1fr; } }
+  .thumb { width: 140px; height: 140px; border-radius: 24%; box-shadow: var(--shadow-small); }
+  .info h3 { margin-bottom: 0.25rem; }
+  .meta { color: var(--ink-soft); font-weight: 700; margin-bottom: 0.5rem; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-bottom: 0.25rem; }
+  .links > a:not(.button) { font-weight: 800; }
+  .small { font-size: 0.9rem; color: var(--ink-soft); margin: 0; }
+</style>

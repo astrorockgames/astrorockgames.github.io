@@ -178,3 +178,19 @@ Edit `content/pages/privacy-policy.md` before releasing a game that does somethi
 - sends photos, scores, progress or other game data to a server;
 - uses the microphone, location or contacts;
 - adds another advertising network or software kit (crash reporting, social, multiplayer).
+
+## Extra game page sections
+
+Add these to `game.json` if you want them. Leave them out and nothing is shown.
+
+| Field | What it does |
+| --- | --- |
+| `howToPlay` | A list of short steps, shown as a numbered "How to play" list |
+| `whatsNew` | `{ "version": "1.2", "text": "What changed." }`, shown as a "What's new" box |
+
+VR and mixed reality games automatically get a short "Playing in VR or mixed reality" safety note.
+
+## Parents and press pages
+
+- **For Parents** (`/parents`) builds its table from each game's `ageRating`, `containsAds` and platforms. Fill those in for every game.
+- **Press Kit** (`/press`) offers the original icon, cover, screenshots and logos for download, with a ZIP for each game and one for everything. It updates by itself when you add a game.

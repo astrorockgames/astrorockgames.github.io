@@ -19,6 +19,8 @@ const games = defineCollection({
       shortDescription: z.string().min(1).max(180),
       description: z.array(z.string()).min(1),
       highlights: z.array(z.string()).default([]),
+      howToPlay: z.array(z.string()).default([]),
+      whatsNew: z.strictObject({ version: z.string().optional(), text: z.string().min(1) }).optional(),
       categories: z.array(z.string()).min(1),
       platforms: z.array(z.enum(PLATFORM_IDS)).min(1),
       stores: z

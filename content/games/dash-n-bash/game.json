@@ -1,0 +1,40 @@
+{
+  "name": "Dash n Bash",
+  "storeName": "Dash n Bash: Mixed Reality Runner",
+  "shortDescription": "A mixed reality endless runner that turns your living room into a glowing obstacle course. Your hands and body are the controller.",
+  "description": [
+    "Dash n Bash is a mixed reality endless runner. A glowing vaporwave three-lane track rolls across your real floor, packed with obstacles. Dash left or right, duck under bars and lean away from danger, strike a pose to slip through hole-in-the-wall cutouts, and bash cannonballs, smash breakable walls and shove heavy balls out of the way.",
+    "No controllers are needed. Every run is fresh, because hand-made sections are shuffled into a new layout and the speed climbs in tiers. Quick 2 to 4 minute runs make it easy to pick up, and all that stepping, squatting and punching adds up to a full-body workout."
+  ],
+  "highlights": [
+    "Hands and body are the controller",
+    "A fresh layout every run, with speed that climbs in tiers",
+    "Combo multiplier and style bonuses for Near Misses, Perfect Poses, Deflects and Smashes",
+    "Quick 2 to 4 minute runs",
+    "Early Access on Meta Quest 3, 3S and Pro"
+  ],
+  "howToPlay": [
+    "Stand in an open space and let the game find your floor.",
+    "Dash left or right between the three lanes, and duck under bars.",
+    "Strike the pose shown to slip through the cutouts.",
+    "Bash cannonballs and breakable walls, and shove heavy balls out of the way. You have three hearts."
+  ],
+  "categories": [
+    "Arcade",
+    "Action",
+    "Rhythm"
+  ],
+  "platforms": [
+    "meta-quest"
+  ],
+  "stores": {
+    "metaStore": "https://www.meta.com/experiences/dash-n-bash-mixed-reality-runner/1432983516568828/"
+  },
+  "status": "released",
+  "featured": true,
+  "topSection": false,
+  "releaseDate": "2026-11-11",
+  "order": 7,
+  "ageRating": "3+ (Meta Quest)",
+  "color": "#eadcff"
+}

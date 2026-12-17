@@ -1,6 +1,6 @@
 ---
 status: final
-lastUpdated: 2026-12-15
+lastUpdated: 2026-12-17
 ---
 
 ## The short version
@@ -135,6 +135,8 @@ This data is processed in real time on the headset to run the game. Our VR and m
 Your headset asks for permission before a game can use spatial data, and you can change this in the headset settings.
 
 Meta sets its own age requirements for headsets and accounts and offers parental supervision tools.
+
+For more detail, read our separate [VR Privacy Policy](/vr-privacy-policy).
 
 ## Stores and platforms
 

@@ -1,0 +1,40 @@
+{
+  "name": "Table Top Terrain",
+  "storeName": "Table Top Terrain: Cozy Diorama Builder",
+  "shortDescription": "A calm, hands-only mixed reality world builder. Turn your real table into a miniature landscape and paint, shape and bring it to life.",
+  "description": [
+    "Table Top Terrain is a calm, hands-only mixed reality world builder. Set up your play area with three fingertip touches on the real table in front of you, and it becomes a miniature landscape ready to grow. Your world stays on your table between sessions.",
+    "Paint with 20+ brushes such as grass, wildflowers, moss, roses, sand paths, stone, red clay and snow. Pinch and pull to raise hills, then smooth or flatten them. Lakes lie level, rivers carve deeper with each pass and the sea has beaches, shallows and rolling foam. Add animals to your world and watch them interact with it.",
+    "It is made to relax, with no score, no fail state and no timer. You need a Meta Quest 3 or 3S with hand tracking on and a real table about 40 x 30 cm or larger. No controllers or internet connection are needed."
+  ],
+  "highlights": [
+    "Paint with your fingertips using 20+ brushes",
+    "Water that behaves like water",
+    "Animals you can interact with",
+    "Lo-fi jazz and soft nature sounds",
+    "10 save slots with snapshots, and undo for everything"
+  ],
+  "howToPlay": [
+    "Set up your play area with three fingertip touches on your real table.",
+    "Paint with your fingertips, and pinch and pull to raise hills.",
+    "Add water, animals and props to bring your world to life.",
+    "Use the save slots to keep your diorama, and undo anything."
+  ],
+  "categories": [
+    "Simulation",
+    "World creation"
+  ],
+  "platforms": [
+    "meta-quest"
+  ],
+  "stores": {
+    "metaStore": "https://www.meta.com/experiences/table-top-terrain-cozy-diorama-builder/1374406605759853/"
+  },
+  "status": "released",
+  "featured": true,
+  "topSection": false,
+  "releaseDate": "2026-11-27",
+  "order": 9,
+  "ageRating": "3+ (Meta Quest)",
+  "color": "#d6f0ff"
+}

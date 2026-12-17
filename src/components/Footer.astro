@@ -7,12 +7,14 @@ const year = new Date().getFullYear();
     <div>
       <p class="name">{SITE.name}</p>
       <p>An independent game studio from {SITE.location}.</p>
-      <p><a class="privacy" href="/privacypolicy">Privacy Policy</a></p>
+      <p class="policies"><a class="privacy" href="/privacypolicy">Privacy Policy</a> <a class="privacy" href="/vr-privacy-policy">VR Privacy Policy</a></p>
     </div>
     <nav aria-label="Footer">
       <h2>Explore</h2>
       <ul>
         {NAV.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+        <li><a href="/parents">For Parents</a></li>
+        <li><a href="/press">Press Kit</a></li>
       </ul>
     </nav>
     <div>
@@ -31,6 +33,7 @@ const year = new Date().getFullYear();
   ul { list-style: none; margin: 0; padding: 0; }
   a { color: #e9e7f5; display: inline-block; padding-block: 0.3rem; }
   a:hover { color: var(--pink); }
+  .policies { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .privacy { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.4rem; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 600 1.05rem var(--font-head); text-decoration: none; }
   .privacy:hover { color: var(--ink); background: var(--white); }
   .legal { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #3a3752; font-size: 0.9rem; color: #bdbad0; }

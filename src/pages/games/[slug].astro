@@ -18,6 +18,7 @@ const { game, related } = Astro.props as { game: Game; related: Game[] };
 const released = game.releaseDate
   ? new Date(`${game.releaseDate}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
   : undefined;
+const isVr = game.groups.includes('vr-mr');
 const iconUrl = (await getImage({ src: game.icon, width: 512, height: 512, format: 'png' })).src;
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const schema = [
@@ -70,6 +71,31 @@ const schema = [
             {game.highlights.map((item) => <li>{item}</li>)}
           </ul>
         )}
+        {game.howToPlay.length > 0 && (
+          <>
+            <h3>How to play</h3>
+            <ol class="steps">
+              {game.howToPlay.map((step) => <li>{step}</li>)}
+            </ol>
+          </>
+        )}
+        {game.whatsNew && (
+          <div class="callout news">
+            <h3>What’s new{game.whatsNew.version ? ` in version ${game.whatsNew.version}` : ''}</h3>
+            <p>{game.whatsNew.text}</p>
+          </div>
+        )}
+        {isVr && (
+          <div class="callout safety">
+            <h3>Playing in VR or mixed reality</h3>
+            <ul>
+              <li>Check the age rating and comfort level on the store page before a child plays.</li>
+              <li>Clear a safe space, away from stairs, furniture and other people.</li>
+              <li>Take regular breaks, and stop if you feel unwell.</li>
+              <li>Parents can use Meta's supervision tools. Our <a href="/vr-privacy-policy">VR Privacy Policy</a> explains how room and hand data are handled.</li>
+            </ul>
+          </div>
+        )}
       </div>
       <aside aria-label="Game details">
         <Image class:list={['character', { round: !game.character }]} src={game.character ?? game.icon} alt="" width={380} />
@@ -82,7 +108,7 @@ const schema = [
             {game.ageRating && <><dt>Age rating</dt><dd>{game.ageRating}</dd></>}
             {game.containsAds !== undefined && <><dt>Ads</dt><dd>{game.containsAds ? 'Contains ads' : 'No ads'}</dd></>}
           </dl>
-          <p><a href="/privacypolicy">Privacy Policy for parents</a></p>
+          <p><a href={game.groups.includes('vr-mr') && !game.groups.includes('mobile') ? '/vr-privacy-policy' : '/privacypolicy'}>{game.groups.includes('vr-mr') && !game.groups.includes('mobile') ? 'VR Privacy Policy for parents' : 'Privacy Policy for parents'}</a></p>
         </div>
       </aside>
     </div>
@@ -102,6 +128,14 @@ const schema = [
 
 <style>
   .preview { padding-top: 1.5rem; }
+  .steps { padding-left: 1.3rem; }
+  .steps li { margin-bottom: 0.5rem; }
+  .callout { border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin-top: 1.5rem; }
+  .callout h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+  .callout ul { margin: 0; padding-left: 1.2rem; }
+  .callout p { margin: 0; }
+  .news { background: var(--yellow-soft); }
+  .safety { background: var(--green-soft); }
   .stars::before, .stars::after { content: '★'; color: var(--yellow); display: inline-block; margin: 0 0.6rem; rotate: -12deg; font-size: 0.8em; }
   .stars::after { color: var(--pink); rotate: 14deg; }
   .about { background: var(--white); padding-top: 2rem; }

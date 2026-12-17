@@ -1,14 +1,16 @@
 ---
 /* The game's icon, name and store buttons. */
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import PlatformChips from './PlatformChips.astro';
 import StoreLinks from './StoreLinks.astro';
 import Wave from './Wave.astro';
 import type { Game } from '../lib/games';
 
 const { game } = Astro.props as { game: Game };
+// A game's cover.jpg becomes the soft background of its header.
+const bg = game.cover ? (await getImage({ src: game.cover, width: 1600, format: 'webp', quality: 70 })).src : '';
 ---
-<section class="hero" style={`--tint:${game.color}`}>
+<section class:list={['hero', { 'has-cover': bg }]} style={`--tint:${game.color}${bg ? `;--cover:url(${bg})` : ''}`}>
   <div class="wrap intro">
     <a class="back" href="/games/"><span aria-hidden="true">←</span> All games</a>
     <Image class="icon" src={game.icon} alt={`${game.name} icon`} width={360} height={360} loading="eager" />
@@ -32,6 +34,12 @@ const { game } = Astro.props as { game: Game };
 
 <style>
   .hero { background: var(--tint); text-align: center; }
+  .hero.has-cover {
+    background:
+      linear-gradient(rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.88)),
+      var(--cover) center / cover no-repeat,
+      var(--tint);
+  }
   .back { align-self: flex-start; display: inline-block; padding-block: 0.6rem; font-weight: 800; color: var(--ink); }
   .intro { display: flex; flex-direction: column; align-items: center; padding-block: 1rem 1.5rem; }
   .intro :global(.icon) { width: clamp(130px, 18vw, 190px); margin-block: 0.5rem 1.25rem; border-radius: 24%; border: 6px solid var(--white); box-shadow: 0 14px 30px rgb(20 18 31 / 0.25); }

@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import SpaceDecor from '../components/SpaceDecor.astro';
+import { getGames } from '../lib/games';
+import { PLATFORMS } from '../lib/platforms';
+import { SITE } from '../lib/site';
+
+const games = await getGames();
+const ads = (g: (typeof games)[number]) => (g.containsAds === undefined ? 'See the store page' : g.containsAds ? 'Contains ads' : 'No ads');
+const kind = (g: (typeof games)[number]) => (g.groups.includes('vr-mr') && !g.groups.includes('mobile') ? '/vr-privacy-policy' : '/privacypolicy');
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('Privacy request')}`;
+---
+<Base path="/parents" title="For Parents" description="Age ratings, adverts, privacy and safety information for parents and guardians of children who play Astro Rock Games.">
+  <section class="page-head">
+    <SpaceDecor />
+    <div class="wrap">
+      <h1>For Parents</h1>
+      <p class="lead">What to check before your child plays, in one place.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Before your child plays</h2>
+      <ul class="checks">
+        <li><strong>Check the age rating.</strong> Each game's store page shows its age rating. Games are not all for the same ages.</li>
+        <li><strong>Know which games show adverts.</strong> The table below says which games contain ads. Tapping an advert can open a store or a web page, so stay with young players.</li>
+        <li><strong>Use your device's family tools.</strong> Apple, Google and Meta all offer ways to approve downloads and purchases and to set time limits.</li>
+        <li><strong>Read the privacy policy.</strong> We have one for our website and mobile games and a separate one for our VR and mixed reality games.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band-blue">
+    <div class="wrap">
+      <h2 class="center">Our games at a glance</h2>
+      <p class="center">Details come from each game's own page. Where something is not listed, the store page has the latest information.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Game</th><th scope="col">Platforms</th><th scope="col">Age rating (store)</th><th scope="col">Adverts</th><th scope="col">Privacy policy</th></tr>
+          </thead>
+          <tbody>
+            {games.map((g) => (
+              <tr>
+                <th scope="row"><a href={g.url}>{g.name}</a>{g.status === 'coming-soon' && <span class="soon"> (coming soon)</span>}</th>
+                <td>{g.platforms.map((p) => PLATFORMS[p].label).join(', ')}</td>
+                <td>{g.ageRating ?? 'See the store page'}</td>
+                <td>{ads(g)}</td>
+                <td><a href={kind(g)}>{kind(g) === '/vr-privacy-policy' ? 'VR Privacy Policy' : 'Privacy Policy'}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Limit what is collected</h2>
+      <ul class="checks">
+        <li>Turn off tracking, or limit advertising and reset the advertising identifier, in your device settings.</li>
+        <li>Play with the internet turned off, if the game works without it.</li>
+        <li>Where a game offers a purchase that removes adverts, that stops the adverts.</li>
+        <li>Say yes to a game's request to use the camera or photos only if you are happy for it to do so. You can change this in your settings at any time.</li>
+      </ul>
+
+      <h2>Playing in VR and mixed reality</h2>
+      <ul class="checks">
+        <li>Check the age rating and comfort level on the Meta Horizon Store page, and use Meta's parental supervision tools.</li>
+        <li>Help your child clear a safe play space, away from stairs, furniture and other people.</li>
+        <li>Take regular breaks, and stop if anyone feels unwell.</li>
+        <li>Mixed reality games use the headset's cameras and sensors to understand the room. Our <a href="/vr-privacy-policy">VR Privacy Policy</a> explains how that information is handled.</li>
+      </ul>
+
+      <h2>Your rights as a parent</h2>
+      <p>You can ask us what we hold about your child, ask us to correct or delete it, or withdraw consent. Write to <a href={mail}>{SITE.email}</a> with the subject "Privacy request" and tell us which game it is about. We aim to reply within 30 days.</p>
+      <p>Questions about a game, or something that worries you? <a href="/contact">Contact us</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .checks { padding-left: 1.2rem; }
+  .checks li { margin-bottom: 0.75rem; }
+  .table-wrap { overflow-x: auto; margin-top: 1.5rem; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 2px solid #ece9f5; vertical-align: top; }
+  thead th { background: var(--blue-soft); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  .soon { color: var(--ink-soft); font-weight: 600; }
+</style>

@@ -60,22 +60,11 @@ const schema = [
         <p class="lead">Pick a mission and jump in.</p>
       </div>
       <ul class="grid">
-        {top.map((game) => <GameCard game={game} />)}
+        {[...top, ...soon].map((game) => <GameCard game={game} />)}
       </ul>
       <p class="center after"><a class="button button--pink" href="/games/">See all games</a></p>
     </div>
   </section>
-
-  {soon.length > 0 && (
-    <section class="section band-yellow" aria-labelledby="upcoming">
-      <div class="wrap">
-        <h2 id="upcoming" class="center">Coming soon</h2>
-        <ul class="grid">
-          {soon.map((game) => <GameCard game={game} />)}
-        </ul>
-      </div>
-    </section>
-  )}
 
   <Wave color="var(--pink-soft)" />
   <section class="section band-pink" aria-labelledby="about">
