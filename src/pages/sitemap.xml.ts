@@ -12,7 +12,6 @@ export const GET: APIRoute = async ({ site }) => {
     ...(careers.showPage ? ['/careers'] : []),
     '/contact',
     '/parents',
-    '/press',
     '/privacypolicy',
     '/vr-privacy-policy',
   ];

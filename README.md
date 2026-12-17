@@ -190,7 +190,6 @@ Add these to `game.json` if you want them. Leave them out and nothing is shown.
 
 VR and mixed reality games automatically get a short "Playing in VR or mixed reality" safety note.
 
-## Parents and press pages
+## Parents page
 
 - **For Parents** (`/parents`) builds its table from each game's `ageRating`, `containsAds` and platforms. Fill those in for every game.
-- **Press Kit** (`/press`) offers the original icon, cover, screenshots and logos for download, with a ZIP for each game and one for everything. It updates by itself when you add a game.
