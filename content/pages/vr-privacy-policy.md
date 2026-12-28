@@ -1,5 +1,5 @@
 ---
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-28
 ---
 
 ## The short version
@@ -71,6 +71,17 @@ If Meta's cloud backup is on, Meta may back up your settings, progress and score
 ## Purchases
 
 Some games may be paid or may offer purchases or downloadable content. Meta processes all purchases through the Meta Horizon Store. We never receive or store your card number, bank details or other payment information. Meta may tell us that a purchase was made so the game can unlock the item, but not your payment details. Refunds and billing questions are handled by Meta under its terms.
+
+## Camera permission
+
+Meta Quest headsets have cameras. Some of our VR and mixed reality games use them, through passthrough, so that you can see your room while you play.
+
+- **Permission.** Where a game needs a permission for the camera or for data about your room, the headset asks you first.
+- **Why it is used.** Only to run the game, for example to place game objects in your surroundings.
+- **What we keep.** We do not record, save, upload or share camera images or video.
+- **Your choice.** You can say no, or change your answer later in the headset settings. Some mixed reality features may not work without it.
+
+Children should ask a parent or guardian before they allow camera access.
 
 ## Permissions and choices
 

@@ -1,6 +1,6 @@
 ---
 status: final
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-28
 ---
 
 ## The short version
@@ -121,6 +121,18 @@ Some games offer a purchase. Apple or Google handles the payment. We never see y
 ## Device information and permissions
 
 Depending on the game and its software kits, information about a device may be processed to run the game, show adverts, measure how it is used and fix problems. A game asks for your permission before using protected features such as the camera or photo library, and you can change that choice in your settings.
+
+## Camera permission
+
+Some of our mobile games have a feature that uses the camera, such as taking a photo or video to use in the game.
+
+- **We ask first.** Your device shows a permission request, and the game can use the camera only if you allow it.
+- **Why it is used.** Only for the feature you chose to use.
+- **Where pictures go.** Photos and videos stay on your device. They are not sent to us. If you save or share one, the app or person who receives it handles it under their own rules.
+- **Your choice.** You can say no. The camera feature will not work, but you can change your mind later.
+- **Turning it off.** On iPhone and iPad, open Settings, choose the game and switch off Camera. On Android, open Settings, then Apps, choose the game, then Permissions.
+
+Children should ask a parent or guardian before they allow camera access.
 
 ## Our VR and mixed reality games
 
